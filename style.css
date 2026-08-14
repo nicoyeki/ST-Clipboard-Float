@@ -1,83 +1,69 @@
 #st-clipboard-float-btn {
-  position: fixed;
-  left: 18px;
-  bottom: 150px;
-  width: 58px;
-  height: 58px;
-  border-radius: 50%;
-  background: rgba(84, 98, 130, 0.78);
+  position: fixed !important;
+  right: 18px !important;
+  top: 42% !important;
+  left: auto !important;
+  bottom: auto !important;
+  width: 60px !important;
+  height: 60px !important;
+  border-radius: 50% !important;
+  background: rgba(84, 98, 130, 0.82) !important;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 241, 224, 0.35);
-  box-shadow: 0 8px 24px rgba(0,0,0,.18);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 9999;
+  border: 2px solid rgba(255, 241, 224, 0.55) !important;
+  box-shadow: 0 10px 28px rgba(0,0,0,.28) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  z-index: 2147483646 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
   cursor: pointer;
   user-select: none;
-  touch-action: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 #st-clipboard-float-btn .icon {
-  width: 28px;
-  height: 28px;
-  display: block;
+  width: 30px !important;
+  height: 30px !important;
+  display: block !important;
+  pointer-events: none !important;
 }
 #st-clipboard-panel {
-  position: fixed;
-  left: 18px;
-  bottom: 218px;
-  width: min(86vw, 320px);
-  max-height: 52vh;
-  overflow: auto;
-  border-radius: 16px;
-  background: rgba(84, 98, 130, 0.82);
-  color: #FFF1E0;
+  position: fixed !important;
+  right: 18px !important;
+  top: calc(42% + 72px) !important;
+  left: auto !important;
+  bottom: auto !important;
+  width: min(86vw, 330px) !important;
+  max-height: 50vh !important;
+  overflow: auto !important;
+  border-radius: 16px !important;
+  background: rgba(84, 98, 130, 0.88) !important;
+  color: #FFF1E0 !important;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 241, 224, 0.25);
-  box-shadow: 0 12px 32px rgba(0,0,0,.22);
-  z-index: 9999;
-  padding: 12px;
+  border: 1px solid rgba(255, 241, 224, 0.35) !important;
+  box-shadow: 0 14px 36px rgba(0,0,0,.28) !important;
+  z-index: 2147483647 !important;
+  padding: 12px !important;
+  box-sizing: border-box !important;
 }
-#st-clipboard-panel.hidden { display:none; }
-#st-clipboard-panel h3 {
-  margin: 0 0 10px 0;
-  font-size: 16px;
-}
+#st-clipboard-panel.hidden { display:none !important; }
+#st-clipboard-panel h3 { margin:0 0 10px 0; font-size:16px; color:#FFF1E0; }
 #st-clipboard-panel textarea {
-  width: 100%;
-  min-height: 120px;
-  border-radius: 12px;
-  border: 1px solid rgba(255,241,224,.25);
-  background: rgba(0,0,0,.15);
-  color: #FFF1E0;
-  padding: 10px;
-  resize: vertical;
-  box-sizing: border-box;
+  width:100%; min-height:120px; box-sizing:border-box; resize:vertical;
+  border-radius:12px; border:1px solid rgba(255,241,224,.25);
+  background:rgba(0,0,0,.16); color:#FFF1E0; padding:10px;
 }
-#st-clipboard-panel .row {
-  display:flex;
-  gap:8px;
-  margin-top:10px;
-  flex-wrap: wrap;
-}
+#st-clipboard-panel .row { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
 #st-clipboard-panel button {
-  border: 1px solid rgba(255,241,224,.25);
-  background: rgba(255,241,224,.12);
-  color: #FFF1E0;
-  border-radius: 10px;
-  padding: 8px 12px;
+  border:1px solid rgba(255,241,224,.25); background:rgba(255,241,224,.12);
+  color:#FFF1E0; border-radius:10px; padding:8px 12px;
 }
 #st-clipboard-toast {
-  position: fixed;
-  left: 18px;
-  bottom: 120px;
-  background: rgba(84, 98, 130, 0.9);
-  color: #FFF1E0;
-  border: 1px solid rgba(255,241,224,.25);
-  border-radius: 10px;
-  padding: 8px 12px;
-  z-index: 10000;
-  display:none;
+  position:fixed; right:18px; top:calc(42% - 44px); z-index:2147483647;
+  background:rgba(84,98,130,.94); color:#FFF1E0; border:1px solid rgba(255,241,224,.3);
+  border-radius:10px; padding:8px 12px; display:none;
 }
