@@ -1,9 +1,5 @@
 #st-clipboard-float-btn {
   position: fixed !important;
-  right: 18px !important;
-  top: 42% !important;
-  left: auto !important;
-  bottom: auto !important;
   width: 60px !important;
   height: 60px !important;
   border-radius: 50% !important;
@@ -21,7 +17,7 @@
   pointer-events: auto !important;
   cursor: pointer;
   user-select: none;
-  touch-action: manipulation;
+  touch-action: none;
   -webkit-tap-highlight-color: transparent;
 }
 #st-clipboard-float-btn .icon {
@@ -32,10 +28,6 @@
 }
 #st-clipboard-panel {
   position: fixed !important;
-  right: 18px !important;
-  top: calc(42% + 72px) !important;
-  left: auto !important;
-  bottom: auto !important;
   width: min(86vw, 330px) !important;
   max-height: 50vh !important;
   overflow: auto !important;
