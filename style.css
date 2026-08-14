@@ -1,0 +1,83 @@
+#st-clipboard-float-btn {
+  position: fixed;
+  left: 18px;
+  bottom: 150px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: rgba(84, 98, 130, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 241, 224, 0.35);
+  box-shadow: 0 8px 24px rgba(0,0,0,.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  cursor: pointer;
+  user-select: none;
+  touch-action: none;
+}
+#st-clipboard-float-btn .icon {
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+#st-clipboard-panel {
+  position: fixed;
+  left: 18px;
+  bottom: 218px;
+  width: min(86vw, 320px);
+  max-height: 52vh;
+  overflow: auto;
+  border-radius: 16px;
+  background: rgba(84, 98, 130, 0.82);
+  color: #FFF1E0;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 241, 224, 0.25);
+  box-shadow: 0 12px 32px rgba(0,0,0,.22);
+  z-index: 9999;
+  padding: 12px;
+}
+#st-clipboard-panel.hidden { display:none; }
+#st-clipboard-panel h3 {
+  margin: 0 0 10px 0;
+  font-size: 16px;
+}
+#st-clipboard-panel textarea {
+  width: 100%;
+  min-height: 120px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,241,224,.25);
+  background: rgba(0,0,0,.15);
+  color: #FFF1E0;
+  padding: 10px;
+  resize: vertical;
+  box-sizing: border-box;
+}
+#st-clipboard-panel .row {
+  display:flex;
+  gap:8px;
+  margin-top:10px;
+  flex-wrap: wrap;
+}
+#st-clipboard-panel button {
+  border: 1px solid rgba(255,241,224,.25);
+  background: rgba(255,241,224,.12);
+  color: #FFF1E0;
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+#st-clipboard-toast {
+  position: fixed;
+  left: 18px;
+  bottom: 120px;
+  background: rgba(84, 98, 130, 0.9);
+  color: #FFF1E0;
+  border: 1px solid rgba(255,241,224,.25);
+  border-radius: 10px;
+  padding: 8px 12px;
+  z-index: 10000;
+  display:none;
+}
