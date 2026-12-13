@@ -38,19 +38,24 @@
     const panel=document.createElement('div');
     panel.id='st-clipboard-panel';
     panel.className='hidden';
-    panel.innerHTML=`
-      <h3>浮動剪貼簿</h3>
-      <textarea placeholder="喺度貼你想暫存嘅內容…"></textarea>
-      <div class="row">
-        <button type="button" data-act="save">保存</button>
-        <button type="button" data-act="copy">複製</button>
-        <button type="button" data-act="paste">貼到輸入框</button>
-        <button type="button" data-act="clear">清空</button>
-      </div>`;
+    panel.innerHTML='<h3>我的剪貼簿</h3><div class="cb-items"></div><button type="button" data-act="add">＋ 新增剪貼格</button>';
     document.body.appendChild(panel);
-
-    const ta=panel.querySelector('textarea');
-    ta.value=localStorage.getItem(KEY)||'';
+    const STORE=KEY+'_v2';
+    let items;try{items=JSON.parse(localStorage.getItem(STORE)||'null');}catch{}
+    if(!Array.isArray(items))items=[{title:'原有剪貼內容',body:localStorage.getItem(KEY)||''}];
+    function save(){try{localStorage.setItem(STORE,JSON.stringify(items));}catch{toast('儲存失敗');}}
+    function render(){
+      const list=panel.querySelector('.cb-items');list.replaceChildren();
+      items.forEach((item,i)=>{
+        const card=document.createElement('div');card.className='cb-card';card.dataset.index=i;
+        card.innerHTML='<div class="cb-head"><input placeholder="標題"><button type="button" data-act="up">↑</button><button type="button" data-act="down">↓</button><button type="button" data-act="delete">×</button></div><textarea placeholder="剪貼內容"></textarea><div class="row"><button type="button" data-act="copy">複製</button><button type="button" data-act="paste">插入對話框</button></div>';
+        const title=card.querySelector('input'),body=card.querySelector('textarea');title.value=item.title;body.value=item.body;
+        title.oninput=()=>{item.title=title.value;save();};body.oninput=()=>{item.body=body.value;save();};
+        card.querySelector('[data-act=up]').disabled=i===0;card.querySelector('[data-act=down]').disabled=i===items.length-1;
+        list.appendChild(card);
+      });
+    }
+    save();render();
 
     function clamp(v,min,max){ return Math.max(min,Math.min(max,v)); }
 
@@ -106,26 +111,14 @@
       placeButton(window.innerWidth-78,Math.round(window.innerHeight*0.42));
     }
 
-    panel.addEventListener('click', async function(e){
-      const act=e.target && e.target.dataset && e.target.dataset.act;
-      if(!act) return;
-      if(act==='save'){
-        localStorage.setItem(KEY,ta.value);
-        toast('已保存');
-      } else if(act==='copy'){
-        try{ await navigator.clipboard.writeText(ta.value); toast('已複製'); }
-        catch{ toast('複製失敗'); }
-      } else if(act==='clear'){
-        ta.value=''; localStorage.removeItem(KEY); toast('已清空');
-      } else if(act==='paste'){
-        const input=findInput();
-        if(!input){ toast('搵唔到輸入框'); return; }
-        const base=input.value||'';
-        input.value=base+(base?'\n':'')+ta.value;
-        input.dispatchEvent(new Event('input',{bubbles:true}));
-        input.focus();
-        toast('已貼到輸入框');
-      }
+    panel.addEventListener('click',async function(e){
+      const b=e.target.closest('button[data-act]');if(!b)return;const act=b.dataset.act;
+      if(act==='add'){items.push({title:'新剪貼格',body:''});save();render();panel.scrollTop=panel.scrollHeight;return;}
+      const i=Number(b.closest('.cb-card')?.dataset.index),item=items[i];if(!item)return;
+      if(act==='delete'){if(confirm('刪除呢個剪貼格？')){items.splice(i,1);save();render();}}
+      else if(act==='up'||act==='down'){const j=i+(act==='up'?-1:1);if(j>=0&&j<items.length){[items[i],items[j]]=[items[j],items[i]];save();render();}}
+      else if(act==='copy'){try{await navigator.clipboard.writeText(item.body);toast('已複製');}catch{const t=b.closest('.cb-card').querySelector('textarea');t.focus();t.select();try{toast(document.execCommand('copy')?'已複製':'請手動複製');}catch{toast('請手動複製');}}}
+      else if(act==='paste'){const input=findInput();if(!input){toast('搵唔到輸入框');return;}const base=input.value||'';input.value=base+(base?'\n':'')+item.body;input.dispatchEvent(new Event('input',{bubbles:true}));panel.classList.add('hidden');input.focus();toast('已貼到輸入框');}
     });
 
     // iPhone-safe tap vs drag handling.
